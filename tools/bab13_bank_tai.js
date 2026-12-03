@@ -205,28 +205,32 @@ for (const row of WH) {
    4) PENAWARAN: ～ませんか (bukan ～たいですか)
    ========================================================================== */
 const INVITE = [
-  { phrase: [noun('juusu'), P.wo, verbMasu('nomimasu', 'masen'), P.ka], mean: 'Mau minum jus?', literal: 'Tidak mau minum jus?' },
-  { phrase: [noun('koohii'), P.wo, verbMasu('nomimasu', 'masen'), P.ka], mean: 'Mau minum kopi?', literal: 'Tidak mau minum kopi?' },
-  { phrase: [noun('eiga'), P.wo, verbMasu('mimasu', 'masen'), P.ka], mean: 'Mau menonton film?', literal: 'Tidak mau menonton film?' },
-  { phrase: [noun('tenisu'), P.wo, verbMasu('shimasu', 'masen'), P.ka], mean: 'Mau bermain tenis?', literal: 'Tidak mau bermain tenis?' },
-  { phrase: [noun('resutoran'), P.e, verbMasu('ikimasu', 'masen'), P.ka], mean: 'Mau pergi ke restoran?', literal: 'Tidak mau pergi ke restoran?' },
-  { phrase: [noun('kouen'), P.e, verbMasu('sanposhimasu', 'masen'), P.ka], mean: 'Mau jalan-jalan ke taman?', literal: 'Tidak mau jalan-jalan ke taman?' },
-  { phrase: [noun('isshoni'), noun('osushi'), P.wo, verbMasu('tabemasu', 'masen'), P.ka], mean: 'Mau makan sushi bersama?', literal: 'Tidak mau makan sushi bersama?' },
-  { phrase: [noun('puuru'), P.e, verbMasu('ikimasu', 'masen'), P.ka], mean: 'Mau pergi ke kolam renang?', literal: 'Tidak mau pergi ke kolam renang?' },
+  { v: 'nomimasu', phrase: [noun('juusu'), P.wo, verbMasu('nomimasu', 'masen'), P.ka], mean: 'Mau minum jus?', literal: 'Tidak mau minum jus?' },
+  { v: 'nomimasu', phrase: [noun('koohii'), P.wo, verbMasu('nomimasu', 'masen'), P.ka], mean: 'Mau minum kopi?', literal: 'Tidak mau minum kopi?' },
+  { v: 'mimasu', phrase: [noun('eiga'), P.wo, verbMasu('mimasu', 'masen'), P.ka], mean: 'Mau menonton film?', literal: 'Tidak mau menonton film?' },
+  { v: 'shimasu', phrase: [noun('tenisu'), P.wo, verbMasu('shimasu', 'masen'), P.ka], mean: 'Mau bermain tenis?', literal: 'Tidak mau bermain tenis?' },
+  { v: 'ikimasu', phrase: [noun('resutoran'), P.e, verbMasu('ikimasu', 'masen'), P.ka], mean: 'Mau pergi ke restoran?', literal: 'Tidak mau pergi ke restoran?' },
+  { v: 'sanposhimasu', phrase: [noun('kouen'), P.e, verbMasu('sanposhimasu', 'masen'), P.ka], mean: 'Mau jalan-jalan ke taman?', literal: 'Tidak mau jalan-jalan ke taman?' },
+  { v: 'tabemasu', phrase: [noun('isshoni'), noun('osushi'), P.wo, verbMasu('tabemasu', 'masen'), P.ka], mean: 'Mau makan sushi bersama?', literal: 'Tidak mau makan sushi bersama?' },
+  { v: 'ikimasu', phrase: [noun('puuru'), P.e, verbMasu('ikimasu', 'masen'), P.ka], mean: 'Mau pergi ke kolam renang?', literal: 'Tidak mau pergi ke kolam renang?' },
 ];
 for (const row of INVITE) {
   const correct = asOpt(row.phrase);
-  /* ganti ませんか → たいですか (bentuk yang tidak tepat untuk menawarkan) */
-  const bad1 = asOpt(row.phrase.slice(0, -2).concat([{ jp: 'たいですか', kana: 'たいですか' }]));
-  /* ganti ません → ましょう (ajakan bersama, bukan pertanyaan) */
-  const bad2 = asOpt(row.phrase.slice(0, -2).concat([{ jp: 'ましょうか', kana: 'ましょうか' }]));
-  const bad3 = asOpt(row.phrase.slice(0, -1).concat([{ jp: 'ましょう', kana: 'ましょう' }]));
+  /* Pengecoh harus tetap gramatikal: ganti hanya bentuk kata kerjanya,
+   * bukan membuang stem-nya (mis. 公園へましょうか adalah salah bentuk). */
+  const head = row.phrase.slice(0, -2); /* sebelum kata kerja + か */
+  /* たいですか: menanyakan keinginan lawan bicara, bukan mengajak */
+  const bad1 = asOpt(head.concat([verbTai(row.v, 'tai'), P.ka]));
+  /* ましょう: usulan bersama tanpa か, bukan pertanyaan ajakan */
+  const bad2 = asOpt(head.concat([verbMasu(row.v, 'mashou')]));
+  /* ますか: pertanyaan biasa, bukan ajakan ませんか */
+  const bad3 = asOpt(head.concat([verbMasu(row.v, 'masu'), P.ka]));
   push(dlg({
-    a: [T('いっしょに')],
+    a: [T('何をしますか。', 'なにをしますか。')],
     bBefore: [], answer: correct, bAfter: [],
     options: [correct, bad1, bad2, bad3],
     translation: `「${row.mean}」 (ungkapan mengajak)`,
-    lineId: ['Ajakan kepada lawan bicara.', row.mean],
+    lineId: ['Apa yang akan kita lakukan?', row.mean],
     explanation: 'Mengajak/menawarkan kegiatan memakai ～ませんか: ジュースを飲みませんか。 Bentuk ～たいですか menanyakan keinginan pribadi orang lain sehingga kurang sopan untuk mengajak. Jawaban sopan: ええ、いいですね／すみません、ちょっと…',
     topic: 'tai_tawaran',
     meta: {},
@@ -269,31 +273,33 @@ const VERSUS = [
   { kind: 'tai', v: 'nomimasu', obj: 'ocha' },
   { kind: 'hoshi', obj: 'kutsu' },
 ];
+const VERSUS_VERB_MEAN = { kaimasu: 'membeli', tabemasu: 'makan', nomimasu: 'minum', yomimasu: 'membaca' };
 for (const row of VERSUS) {
   const isTai = row.kind === 'tai';
-  const t = isTai
-    ? [T('わたしは'), noun(row.obj), P.wo, verbTai(row.v, 'tai')]
-    : [T('わたしは'), noun(row.obj), P.ga, hoshii('pos')];
-  const other = isTai
-    ? [T('わたしは'), noun(row.obj), P.ga, hoshii('pos')]
-    : [T('わたしは'), noun(row.obj), P.wo, verbTai('kaimasu', 'tai')];
-  const bad = isTai
-    ? [T('わたしは'), noun(row.obj), P.ga, T('買いたいです', 'かいたいです'), P.wo]
-    : [T('わたしは'), noun(row.obj), P.wo, hoshii('pos')];
+  /* Partikel digabung dengan kata kerja pada slot rumpang agar semua opsi
+   * tetap gramatikal: たい memakai を, ほしい memakai が (bukan を+ほしい). */
+  const taiTail = T(P.wo.jp + verbTai(isTai ? row.v : 'kaimasu', 'tai').jp,
+    P.wo.kana + verbTai(isTai ? row.v : 'kaimasu', 'tai').kana); /* を飲みたいです */
+  const hoshiTail = T(P.ga.jp + hoshii('pos').jp, P.ga.kana + hoshii('pos').kana); /* が欲しいです */
+  const t = [T('わたしは'), noun(row.obj), isTai ? taiTail : hoshiTail];
   push(rec({
     tokens: t,
-    slot: t.length - 1,
-    choices: [t[t.length - 1], other[other.length - 1], T('ほしくないです', 'ほしくないです'), T('ほしかったです', 'ほしかったです')],
+    slot: 2,
+    choices: [
+      t[2],
+      isTai ? hoshiTail : taiTail,
+      T('がほしくないです', 'がほしくないです'),
+      T('がほしかったです', 'がほしかったです'),
+    ],
     translation: isTai
-      ? 'Saya ingin membeli ' + w(row.obj).mean + ' (kegiatan).'
+      ? 'Saya ingin ' + VERSUS_VERB_MEAN[row.v] + ' ' + w(row.obj).mean + ' (kegiatan).'
       : 'Saya ingin memiliki ' + w(row.obj).mean + ' (benda).',
     explanation: isTai
-      ? 'Ingin melakukan kegiatan: kata kerja ます tanpa ます + たいです → 買いたいです. Objeknya memakai を.'
+      ? 'Ingin melakukan kegiatan: kata kerja ます tanpa ます + たいです → ' + verbTai(row.v, 'tai').jp + '. Objeknya memakai を.'
       : 'Ingin memiliki benda: N が ほしいです. ほしい tidak bisa digabung dengan kata kerja.',
     topic: 'tai_beda_hoshi',
     meta: { kind: row.kind, obj: row.obj },
   }));
-  void bad;
 }
 
 /* ==========================================================================

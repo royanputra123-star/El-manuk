@@ -94,7 +94,7 @@ function renderDialogue(rec, id, variantIndex) {
     { speaker: 'A', text: aText },
     { speaker: 'B', text: bText },
   ];
-  q.question = (rec.casual ? 'Konteks kasual. ' : '') + rec.translation.split(' — ')[0].replace(/^「|」$/g, '') + ' Pilih respons B.';
+  q.question = (rec.casual ? 'Konteks kasual. ' : '') + rec.translation.split(' — ')[0].replace(/^「/, '').replace(/」.*$/, '') + ' Pilih respons B.';
   q.options = rotate(rec.options.map(o => o.jp), variantIndex);
   q.answer = rec.answer.jp;
   q.answerId = rec.lineId[1];

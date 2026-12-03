@@ -153,7 +153,7 @@ const CONV = [
     a: [T('何がほしいですか。', 'なにがほしいですか。')],
     answer: [T('車'), P.ga, G.hs('pos')],
     meanQ: 'Apa yang kamu inginkan?', meanA: 'Saya ingin mobil.',
-    wrong: [[T('車'), P.wo, G.hs('pos')], [T('車'), P.ga, G.tv('kaimasu', 'tai')], [T('車'), T('に'), G.hs('pos')]],
+    wrong: [[T('車'), P.ga, G.hs('neg')], [T('車'), P.ga, G.tv('kaimasu', 'tai')], [T('車'), P.ga, G.hs('past')]],
     expl: 'Pertanyaan 何がほしいですか dijawab N が ほしいです.',
   },
   {
@@ -198,7 +198,7 @@ const CONV_USE = [
     a: [T('何がほしいですか。', 'なにがほしいですか。')],
     answer: [noun('kuruma'), P.ga, G.hs('pos')],
     meanQ: 'Apa yang kamu inginkan?', meanA: 'Saya ingin mobil.',
-    wrong: [[noun('kuruma'), P.wo, G.hs('pos')], [noun('kuruma'), P.ga, G.tv('kaimasu', 'tai')], [noun('kuruma'), T('に'), G.hs('pos')]],
+    wrong: [[noun('kuruma'), P.ga, G.hs('neg')], [noun('kuruma'), P.ga, G.tv('kaimasu', 'tai')], [noun('kuruma'), P.ga, G.hs('past')]],
     expl: 'Pertanyaan 何がほしいですか dijawab N が ほしいです.',
   },
   {
@@ -392,14 +392,14 @@ const KASUAL = [
     q: 'だれか来る？',
     a: [T('うん、'), name('miraa'), P.ga, G.dv('kimasu')],
     ans: 'Iya, Sdr. Miller akan datang.',
-    wrong: [[T('うん、'), name('miraa'), P.wo, G.dv('kimasu')], [T('うん、'), T('なにか'), P.ga, G.dv('kimasu')], [T('ううん、'), T('だれも'), G.dv('kimasu')]],
+    wrong: [[T('うん、'), T('だれか'), P.ga, G.dv('kimasu')], [T('うん、'), T('なにか'), P.ga, G.dv('kimasu')], [T('ううん、'), T('だれも'), G.dv('kimasu')]],
     expl: 'Subjek orang memakai が. だれも hanya untuk negatif (だれも 来ない).',
   },
   {
     q: '何がほしい？',
     a: [T('新しい'), noun('kuruma'), P.ga, G.hs('posPlain')],
     ans: 'Mobil baru.',
-    wrong: [[T('新しい'), noun('kuruma'), P.wo, G.hs('posPlain')], [T('新しい'), noun('kuruma'), P.ga, G.tv('kaimasu', 'taiPlain')], [T('いつか'), G.hs('posPlain')]],
+    wrong: [[T('新しい'), noun('kuruma'), P.ga, G.hs('negPlain')], [T('新しい'), noun('kuruma'), P.ga, G.tv('kaimasu', 'taiPlain')], [T('いつか'), G.hs('posPlain')]],
     expl: 'ほしい memakai が. たい untuk kegiatan (買いたい).',
   },
 ];
