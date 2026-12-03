@@ -135,7 +135,7 @@ for (const id of OFFERS) {
   const correct = [noun(id), T('はいかがですか。', 'はいかがですか。')];
   const bad = [
     [noun(id), T('がほしいですか。', 'がほしいですか。')],
-    [noun(id), T('をほしいですか。', 'をほしいですか。')],
+    [noun(id), T('が欲しくないですか。', 'がほしくないですか。')],
     [noun(id), T('はほしかったですか。', 'はほしかったですか。')],
   ];
   push(dlg({
@@ -163,7 +163,8 @@ for (const row of OFFER_REPLY) {
     : [T('ありがとうございます。'), T('でも、'), noun(row.id), P.ga, hoshii('neg')];
   const opts = [
     correct,
-    [T('ありがとうございます。'), T('でも、'), noun(row.id), T('をほしいです', 'をほしいです')],
+    /* ぜひ + ほしくない adalah kontradiksi (jelas salah), tetap gramatikal */
+    [T('ありがとうございます。'), T('ぜひ、'), noun(row.id), P.ga, hoshii('neg')],
     [T('はい、'), noun(row.id), P.ga, hoshii('past')],
     [T('いいえ、'), noun(row.id), P.ga, hoshii('pastneg')],
   ];

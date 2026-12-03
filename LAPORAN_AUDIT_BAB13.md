@@ -122,6 +122,25 @@ npm install --prefix /tmp/nihongo-test jsdom
 NODE_PATH=/tmp/nihongo-test/node_modules node tools/test_bab13_browser.js
 ```
 
+## Perbaikan kualitas soal (2026-12-03)
+
+Audit ulang menemukan beberapa soal dengan grammar error dan isi tidak masuk akal.
+Semua diperbaiki di bank generator (`tools/bab13_bank_*.js`, `tools/bab13_render.js`)
+lalu `js/data/levels_bab13.js` diregenerasi (`node tools/generate_bab13.js`).
+Hasil audit & uji UI tetap **LULUS — 0 temuan**.
+
+| # | Gejala | Akar masalah | Perbaikan |
+|---|---|---|---|
+| 1 | Dialog ajakan: A hanya mengucapkan `いっしょに` (tidak lengkap); opsi `公園へましょうか`, `公園へたいですか`, `公園へ散歩しませんましょう` tidak gramatikal; `いっしょに一緒におすし…` kata ganda | `tools/bab13_bank_tai.js` (INVITE): A = `いっしょに`, opsi dibangun dengan `slice(0,-2)` yang membuang stem kata kerja | A menjadi `何をしますか。`; opsi dibangun dengan mengganti bentuk kata kerja saja (`たいですか` / `ましょう` / `ますか`) sehingga semua opsi gramatikal; `いっしょに` hanya muncul sekali |
+| 2 | `Saya ingin membeli teh Jepang` tetapi jawaban `お茶を飲みたいです` (minum); pembahasan menyebut `買いたいです`; opsi `お茶を欲しいです` tidak gramatikal | `tools/bab13_bank_tai.js` (VERSUS): terjemahan & pembahasan hardcode `membeli`/`買いたいです`, slot hanya kata kerja sehingga partikel `を` ikut terbawa ke opsi `ほしい` | Terjemahan mengikuti kata kerja (`minum`/`makan`/`membaca`/`membeli`), pembahasan memakai bentuk sebenarnya (`飲みたいです` dsb.), partikel digabung ke slot (`を飲みたいです` vs `が欲しいです`) |
+| 3 | Opsi `コーヒーをほしいですか`, `コーヒーをほしいです` tidak gramatikal | `tools/bab13_bank_hoshii.js` (OFFERS, OFFER_REPLY) | Diganti pengecoh gramatikal: `が欲しくないですか`, `ぜひ、…がほしくないです` (kontradiksi) |
+| 4 | Opsi `車を欲しいです`, `車に欲しいです`, `新しい車を欲しい`, `ミラーさんを来る` tidak gramatikal | `tools/bab13_bank_campuran.js` (CONV_USE, KASUAL) | Diganti pengecoh gramatikal dengan polaritas/waktu salah: `車が欲しくないです`, `車がほしかったです`, `新しい車が欲しくない`, `うん、だれかが来る` |
+| 5 | Teks pertanyaan dialog menyisakan `」` nyasar (`Mau jalan-jalan ke taman?」 (ungkapan mengajak) Pilih respons B.`) | `tools/bab13_render.js` (`renderDialogue`) | Pemotongan `「…」` diperbaiki (`^「` dan `」.*$`) |
+
+Catatan: opsi berpartikel salah pada soal khusus partikel (`hoshii_partikel`, mis.
+`ミンさんは市役所を欲しいです`) **sengaja dipertahankan** karena memang itulah yang
+diuji (pemilihan `が` vs `を`/`に`), dan pembahasannya menjelaskan aturannya.
+
 ## Batasan dan tindak lanjut
 
 - Gambar referensi tata bahasa tidak tersedia; hanya PDF kosakata. Materi mengikuti pola baku Bab 13 Minna no Nihongo I.

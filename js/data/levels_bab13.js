@@ -888,7 +888,7 @@ window.LEVELS_BAB13_DATA = [
         "options": [
           "お茶はいかがですか。",
           "お茶がほしいですか。",
-          "お茶をほしいですか。",
+          "お茶が欲しくないですか。",
           "お茶はほしかったですか。"
         ],
         "answer": "お茶はいかがですか。",
@@ -975,7 +975,7 @@ window.LEVELS_BAB13_DATA = [
         "options": [
           "ジュースがほしいですか。",
           "ジュースはいかがですか。",
-          "ジュースをほしいですか。",
+          "ジュースが欲しくないですか。",
           "ジュースはほしかったですか。"
         ],
         "answer": "ジュースはいかがですか。",
@@ -1033,7 +1033,7 @@ window.LEVELS_BAB13_DATA = [
         ],
         "question": "Silakan. Pilih respons B.",
         "options": [
-          "ビールをほしいですか。",
+          "ビールが欲しくないですか。",
           "ビールはほしかったですか。",
           "ビールはいかがですか。",
           "ビールがほしいですか。"
@@ -1112,7 +1112,7 @@ window.LEVELS_BAB13_DATA = [
         "options": [
           "水はいかがですか。",
           "水がほしいですか。",
-          "水をほしいですか。",
+          "水が欲しくないですか。",
           "水はほしかったですか。"
         ],
         "answer": "水はいかがですか。",
@@ -1284,7 +1284,7 @@ window.LEVELS_BAB13_DATA = [
         "question": "Bagaimana kalau kopi? Pilih respons B.",
         "options": [
           "ありがとうございます。ぜひ、コーヒーが欲しいです",
-          "ありがとうございます。でも、コーヒーをほしいです",
+          "ありがとうございます。ぜひ、コーヒーが欲しくないです",
           "はい、コーヒーが欲しかったです",
           "いいえ、コーヒーが欲しくなかったです"
         ],
@@ -1362,7 +1362,7 @@ window.LEVELS_BAB13_DATA = [
         ],
         "question": "Bagaimana kalau teh hitam? Pilih respons B.",
         "options": [
-          "ありがとうございます。でも、紅茶をほしいです",
+          "ありがとうございます。ぜひ、紅茶が欲しくないです",
           "はい、紅茶が欲しかったです",
           "ありがとうございます。でも、紅茶が欲しくないです",
           "いいえ、紅茶が欲しくなかったです"
@@ -1424,7 +1424,7 @@ window.LEVELS_BAB13_DATA = [
         "options": [
           "はい、ジュースが欲しかったです",
           "いいえ、ジュースが欲しくなかったです",
-          "ありがとうございます。でも、ジュースをほしいです",
+          "ありがとうございます。ぜひ、ジュースが欲しくないです",
           "ありがとうございます。ぜひ、ジュースが欲しいです"
         ],
         "answer": "ありがとうございます。ぜひ、ジュースが欲しいです",
@@ -1501,7 +1501,7 @@ window.LEVELS_BAB13_DATA = [
         ],
         "question": "Bagaimana kalau bir? Pilih respons B.",
         "options": [
-          "ありがとうございます。でも、ビールをほしいです",
+          "ありがとうございます。ぜひ、ビールが欲しくないです",
           "ありがとうございます。でも、ビールが欲しくないです",
           "はい、ビールが欲しかったです",
           "いいえ、ビールが欲しくなかったです"
@@ -2985,33 +2985,33 @@ window.LEVELS_BAB13_DATA = [
         "id": "q_b13_107",
         "type": "short_conversation",
         "translation": "「Mau pergi ke restoran?」 (ungkapan mengajak)",
-        "reading": "いっしょにレストランへいきませんか",
+        "reading": "なにをしますか。レストランへいきませんか",
         "explanation": "Mengajak/menawarkan kegiatan memakai ～ませんか: ジュースを飲みませんか。 Bentuk ～たいですか menanyakan keinginan pribadi orang lain sehingga kurang sopan untuk mengajak. Jawaban sopan: ええ、いいですね／すみません、ちょっと…",
         "topic": "tai_tawaran",
         "casual": false,
-        "fullJp": "いっしょにレストランへ行きませんか",
+        "fullJp": "何をしますか。レストランへ行きませんか",
         "instruction": "Baca percakapan, lalu pilih respons sesuai konteks.",
         "dialogue": [
           {
             "speaker": "A",
-            "text": "いっしょに"
+            "text": "何をしますか。"
           },
           {
             "speaker": "B",
             "text": "＿＿＿"
           }
         ],
-        "question": "Mau pergi ke restoran?」 (ungkapan mengajak) Pilih respons B.",
+        "question": "Mau pergi ke restoran? Pilih respons B.",
         "options": [
           "レストランへ行きませんか",
-          "レストランへたいですか",
-          "レストランへましょうか",
-          "レストランへ行きませんましょう"
+          "レストランへ行きたいですか",
+          "レストランへ行きましょう",
+          "レストランへ行きますか"
         ],
         "answer": "レストランへ行きませんか",
         "answerId": "Mau pergi ke restoran?",
         "dialogueId": [
-          "Ajakan kepada lawan bicara.",
+          "Apa yang akan kita lakukan?",
           "Mau pergi ke restoran?"
         ]
       },
@@ -3127,33 +3127,33 @@ window.LEVELS_BAB13_DATA = [
         "id": "q_b13_112",
         "type": "short_conversation",
         "translation": "「Mau jalan-jalan ke taman?」 (ungkapan mengajak)",
-        "reading": "いっしょにこうえんへさんぽしませんか",
+        "reading": "なにをしますか。こうえんへさんぽしませんか",
         "explanation": "Mengajak/menawarkan kegiatan memakai ～ませんか: ジュースを飲みませんか。 Bentuk ～たいですか menanyakan keinginan pribadi orang lain sehingga kurang sopan untuk mengajak. Jawaban sopan: ええ、いいですね／すみません、ちょっと…",
         "topic": "tai_tawaran",
         "casual": false,
-        "fullJp": "いっしょに公園へ散歩しませんか",
+        "fullJp": "何をしますか。公園へ散歩しませんか",
         "instruction": "Baca percakapan, lalu pilih respons sesuai konteks.",
         "dialogue": [
           {
             "speaker": "A",
-            "text": "いっしょに"
+            "text": "何をしますか。"
           },
           {
             "speaker": "B",
             "text": "＿＿＿"
           }
         ],
-        "question": "Mau jalan-jalan ke taman?」 (ungkapan mengajak) Pilih respons B.",
+        "question": "Mau jalan-jalan ke taman? Pilih respons B.",
         "options": [
-          "公園へましょうか",
-          "公園へ散歩しませんましょう",
+          "公園へ散歩しましょう",
+          "公園へ散歩しますか",
           "公園へ散歩しませんか",
-          "公園へたいですか"
+          "公園へ散歩したいですか"
         ],
         "answer": "公園へ散歩しませんか",
         "answerId": "Mau jalan-jalan ke taman?",
         "dialogueId": [
-          "Ajakan kepada lawan bicara.",
+          "Apa yang akan kita lakukan?",
           "Mau jalan-jalan ke taman?"
         ]
       },
@@ -3204,33 +3204,33 @@ window.LEVELS_BAB13_DATA = [
         "id": "q_b13_115",
         "type": "short_conversation",
         "translation": "「Mau makan sushi bersama?」 (ungkapan mengajak)",
-        "reading": "いっしょにいっしょにおすしをたべませんか",
+        "reading": "なにをしますか。いっしょにおすしをたべませんか",
         "explanation": "Mengajak/menawarkan kegiatan memakai ～ませんか: ジュースを飲みませんか。 Bentuk ～たいですか menanyakan keinginan pribadi orang lain sehingga kurang sopan untuk mengajak. Jawaban sopan: ええ、いいですね／すみません、ちょっと…",
         "topic": "tai_tawaran",
         "casual": false,
-        "fullJp": "いっしょに一緒におすしを食べませんか",
+        "fullJp": "何をしますか。一緒におすしを食べませんか",
         "instruction": "Baca percakapan, lalu pilih respons sesuai konteks.",
         "dialogue": [
           {
             "speaker": "A",
-            "text": "いっしょに"
+            "text": "何をしますか。"
           },
           {
             "speaker": "B",
             "text": "＿＿＿"
           }
         ],
-        "question": "Mau makan sushi bersama?」 (ungkapan mengajak) Pilih respons B.",
+        "question": "Mau makan sushi bersama? Pilih respons B.",
         "options": [
           "一緒におすしを食べませんか",
-          "一緒におすしをたいですか",
-          "一緒におすしをましょうか",
-          "一緒におすしを食べませんましょう"
+          "一緒におすしを食べたいですか",
+          "一緒におすしを食べましょう",
+          "一緒におすしを食べますか"
         ],
         "answer": "一緒におすしを食べませんか",
         "answerId": "Mau makan sushi bersama?",
         "dialogueId": [
-          "Ajakan kepada lawan bicara.",
+          "Apa yang akan kita lakukan?",
           "Mau makan sushi bersama?"
         ]
       },
@@ -3257,33 +3257,33 @@ window.LEVELS_BAB13_DATA = [
         "id": "q_b13_117",
         "type": "short_conversation",
         "translation": "「Mau pergi ke kolam renang?」 (ungkapan mengajak)",
-        "reading": "いっしょにプールへいきませんか",
+        "reading": "なにをしますか。プールへいきませんか",
         "explanation": "Mengajak/menawarkan kegiatan memakai ～ませんか: ジュースを飲みませんか。 Bentuk ～たいですか menanyakan keinginan pribadi orang lain sehingga kurang sopan untuk mengajak. Jawaban sopan: ええ、いいですね／すみません、ちょっと…",
         "topic": "tai_tawaran",
         "casual": false,
-        "fullJp": "いっしょにプールへ行きませんか",
+        "fullJp": "何をしますか。プールへ行きませんか",
         "instruction": "Baca percakapan, lalu pilih respons sesuai konteks.",
         "dialogue": [
           {
             "speaker": "A",
-            "text": "いっしょに"
+            "text": "何をしますか。"
           },
           {
             "speaker": "B",
             "text": "＿＿＿"
           }
         ],
-        "question": "Mau pergi ke kolam renang?」 (ungkapan mengajak) Pilih respons B.",
+        "question": "Mau pergi ke kolam renang? Pilih respons B.",
         "options": [
-          "プールへ行きませんましょう",
-          "プールへたいですか",
+          "プールへ行きますか",
+          "プールへ行きたいですか",
           "プールへ行きませんか",
-          "プールへましょうか"
+          "プールへ行きましょう"
         ],
         "answer": "プールへ行きませんか",
         "answerId": "Mau pergi ke kolam renang?",
         "dialogueId": [
-          "Ajakan kepada lawan bicara.",
+          "Apa yang akan kita lakukan?",
           "Mau pergi ke kolam renang?"
         ]
       },
@@ -3429,36 +3429,34 @@ window.LEVELS_BAB13_DATA = [
         "instruction": "Susun kata menjadi kalimat yang benar.",
         "prompt": "Saya ingin membeli mobil (kegiatan).",
         "tiles": [
-          "車",
           "わたしは",
-          "買いたいです",
-          "を"
+          "を買いたいです",
+          "車"
         ],
         "answer": [
           "わたしは",
           "車",
-          "を",
-          "買いたいです"
+          "を買いたいです"
         ]
       },
       {
         "id": "q_b13_124",
         "type": "complete",
-        "translation": "Saya ingin membeli ikan (kegiatan).",
+        "translation": "Saya ingin makan ikan (kegiatan).",
         "reading": "わたしはさかなをたべたいです",
-        "explanation": "Ingin melakukan kegiatan: kata kerja ます tanpa ます + たいです → 買いたいです. Objeknya memakai を.",
+        "explanation": "Ingin melakukan kegiatan: kata kerja ます tanpa ます + たいです → 食べたいです. Objeknya memakai を.",
         "topic": "tai_beda_hoshi",
         "casual": false,
         "fullJp": "わたしは魚を食べたいです",
         "instruction": "Lengkapi bagian rumpang sesuai arti dan konteks.",
-        "prompt": "わたしは魚を＿＿＿",
+        "prompt": "わたしは魚＿＿＿",
         "options": [
-          "ほしかったです",
-          "欲しいです",
-          "食べたいです",
-          "ほしくないです"
+          "がほしかったです",
+          "が欲しいです",
+          "を食べたいです",
+          "がほしくないです"
         ],
-        "answer": "食べたいです"
+        "answer": "を食べたいです"
       },
       {
         "id": "q_b13_125",
@@ -3506,16 +3504,14 @@ window.LEVELS_BAB13_DATA = [
         "instruction": "Susun kata menjadi kalimat yang benar.",
         "prompt": "Saya ingin memiliki jam (benda).",
         "tiles": [
-          "が",
-          "時計",
           "わたしは",
-          "欲しいです"
+          "が欲しいです",
+          "時計"
         ],
         "answer": [
           "わたしは",
           "時計",
-          "が",
-          "欲しいです"
+          "が欲しいです"
         ]
       },
       {
@@ -3555,19 +3551,19 @@ window.LEVELS_BAB13_DATA = [
       {
         "id": "q_b13_128",
         "type": "choose_translation",
-        "translation": "Saya ingin membeli teh Jepang (kegiatan).",
+        "translation": "Saya ingin minum teh Jepang (kegiatan).",
         "reading": "わたしはおちゃをのみたいです",
-        "explanation": "Ingin melakukan kegiatan: kata kerja ます tanpa ます + たいです → 買いたいです. Objeknya memakai を.",
+        "explanation": "Ingin melakukan kegiatan: kata kerja ます tanpa ます + たいです → 飲みたいです. Objeknya memakai を.",
         "topic": "tai_beda_hoshi",
         "casual": false,
         "fullJp": "わたしはお茶を飲みたいです",
         "instruction": "Pilih kalimat Jepang yang sesuai arti berikut.",
-        "prompt": "Saya ingin membeli teh Jepang (kegiatan).",
+        "prompt": "Saya ingin minum teh Jepang (kegiatan).",
         "options": [
-          "わたしはお茶をほしかったです",
+          "わたしはお茶がほしかったです",
           "わたしはお茶を飲みたいです",
-          "わたしはお茶を欲しいです",
-          "わたしはお茶をほしくないです"
+          "わたしはお茶が欲しいです",
+          "わたしはお茶がほしくないです"
         ],
         "answer": "わたしはお茶を飲みたいです"
       },
@@ -3583,16 +3579,14 @@ window.LEVELS_BAB13_DATA = [
         "instruction": "Susun kata menjadi kalimat yang benar.",
         "prompt": "Saya ingin memiliki sepatu (benda).",
         "tiles": [
-          "欲しいです",
-          "が",
-          "靴",
-          "わたしは"
+          "わたしは",
+          "が欲しいです",
+          "靴"
         ],
         "answer": [
           "わたしは",
           "靴",
-          "が",
-          "欲しいです"
+          "が欲しいです"
         ]
       },
       {
@@ -4016,33 +4010,33 @@ window.LEVELS_BAB13_DATA = [
         "id": "q_b13_145",
         "type": "short_conversation",
         "translation": "「Mau minum jus?」 (ungkapan mengajak)",
-        "reading": "いっしょにジュースをのみませんか",
+        "reading": "なにをしますか。ジュースをのみませんか",
         "explanation": "Mengajak/menawarkan kegiatan memakai ～ませんか: ジュースを飲みませんか。 Bentuk ～たいですか menanyakan keinginan pribadi orang lain sehingga kurang sopan untuk mengajak. Jawaban sopan: ええ、いいですね／すみません、ちょっと…",
         "topic": "tai_tawaran",
         "casual": false,
-        "fullJp": "いっしょにジュースを飲みませんか",
+        "fullJp": "何をしますか。ジュースを飲みませんか",
         "instruction": "Baca percakapan, lalu pilih respons sesuai konteks.",
         "dialogue": [
           {
             "speaker": "A",
-            "text": "いっしょに"
+            "text": "何をしますか。"
           },
           {
             "speaker": "B",
             "text": "＿＿＿"
           }
         ],
-        "question": "Mau minum jus?」 (ungkapan mengajak) Pilih respons B.",
+        "question": "Mau minum jus? Pilih respons B.",
         "options": [
-          "ジュースをたいですか",
-          "ジュースをましょうか",
+          "ジュースを飲みたいですか",
+          "ジュースを飲みましょう",
           "ジュースを飲みませんか",
-          "ジュースを飲みませんましょう"
+          "ジュースを飲みますか"
         ],
         "answer": "ジュースを飲みませんか",
         "answerId": "Mau minum jus?",
         "dialogueId": [
-          "Ajakan kepada lawan bicara.",
+          "Apa yang akan kita lakukan?",
           "Mau minum jus?"
         ]
       },
@@ -10393,10 +10387,10 @@ window.LEVELS_BAB13_DATA = [
         ],
         "question": "Apa yang kamu inginkan? Pilih respons B.",
         "options": [
-          "車を欲しいです",
+          "車が欲しくないです",
           "車が買いたいです",
           "車が欲しいです",
-          "車に欲しいです"
+          "車が欲しかったです"
         ],
         "answer": "車が欲しいです",
         "answerId": "Saya ingin mobil.",
@@ -10810,7 +10804,7 @@ window.LEVELS_BAB13_DATA = [
         ],
         "question": "Konteks kasual. 何がほしい？ Pilih respons B.",
         "options": [
-          "新しい車を欲しい",
+          "新しい車が欲しくない",
           "新しい車が欲しい",
           "新しい車が買いたい",
           "いつか欲しい"
@@ -11255,7 +11249,7 @@ window.LEVELS_BAB13_DATA = [
         ],
         "question": "Konteks kasual. だれか来る？ Pilih respons B.",
         "options": [
-          "うん、ミラーさんを来る",
+          "うん、だれかが来る",
           "うん、ミラーさんが来る",
           "うん、なにかが来る",
           "ううん、だれも来る"
